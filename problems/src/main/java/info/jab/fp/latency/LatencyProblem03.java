@@ -1,7 +1,7 @@
 package info.jab.fp.latency;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import java.net.URL;
 import java.util.EnumMap;
 import java.util.List;
@@ -71,7 +71,7 @@ public class LatencyProblem03 {
                 ObjectMapper objectMapper = new ObjectMapper();
                 List<String> deserializedData = objectMapper.readValue(param, new TypeReference<List<String>>() {});
                 return deserializedData.stream();
-        } catch(IOException ex) {
+        } catch(Exception ex) {
                 LOGGER.error("Bad Serialization process", ex);
                 throw new RuntimeException("Bad Serialization process", ex);
         }
