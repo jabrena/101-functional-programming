@@ -1,6 +1,7 @@
 package info.jab.fp.async;
 
 import java.time.Duration;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.StructuredTaskScope;
 
 import org.slf4j.Logger;
@@ -74,7 +75,7 @@ public class LoomExamples {
             
             try {
                 scope.join();
-            } catch (InterruptedException e) { }
+            } catch (InterruptedException | ExecutionException e) { }
 
             var result = task1.get() + task2.get();
             return result;
@@ -90,7 +91,7 @@ public class LoomExamples {
             logger.info("{}",task.state());  // UNAVAILABLE
             try {
                 scope.join();
-            } catch (InterruptedException e) { }
+            } catch (InterruptedException | ExecutionException e) { }
             logger.info("{}",task.state());  // SUCCESS
             return task.state();
           }
@@ -98,8 +99,8 @@ public class LoomExamples {
 
     public Integer usingVThread6() {
         var result = 0;
-        try (var scope = StructuredTaskScope.<Integer, Integer>open(
-                StructuredTaskScope.Joiner.anySuccessfulResultOrThrow())) {
+        try (var scope = StructuredTaskScope.open(
+                StructuredTaskScope.Joiner.<Integer>anySuccessfulOrThrow())) {
             scope.fork(() -> {
               Thread.sleep(1_000);
               return 1;
@@ -110,15 +111,15 @@ public class LoomExamples {
             });
             try {
                 result = scope.join();
-            } catch (InterruptedException e) { }
+            } catch (InterruptedException | ExecutionException e) { }
         }
         return result;
     }
 
     public Integer usingVThread7() {
         var result = 0;
-        try (var scope = StructuredTaskScope.<Object, Void>open(
-                StructuredTaskScope.Joiner.awaitAllSuccessfulOrThrow())) {
+        try (var scope = StructuredTaskScope.open(
+                StructuredTaskScope.Joiner.<Object>awaitAllSuccessfulOrThrow())) {
             var task1 = scope.fork(() -> {
               Thread.sleep(1_000);
               return 1;
@@ -129,7 +130,7 @@ public class LoomExamples {
             });
             try {
                 scope.join();
-            } catch (InterruptedException ex) {}
+            } catch (InterruptedException | ExecutionException ex) {}
             System.out.println(task1.get() + task2.get());
           }
         return result;
@@ -138,8 +139,8 @@ public class LoomExamples {
     public Integer usingVThread8() {
         var result = 0;
 
-        try (var scope = StructuredTaskScope.<Integer, Void>open(
-                StructuredTaskScope.Joiner.awaitAll(),
+        try (var scope = StructuredTaskScope.open(
+                StructuredTaskScope.Joiner.<Integer>awaitAllSuccessfulOrThrow(),
                 config -> config.withTimeout(Duration.ofMillis(100)))) {
             var task1 = scope.fork(() -> {
                 Thread.sleep(1_000); // throws InterruptedException
@@ -153,8 +154,9 @@ public class LoomExamples {
                 scope.join();
             } catch (InterruptedException e) {
                 // InterruptedException from thread interruption
-            } catch (StructuredTaskScope.TimeoutException e) {
-                // TimeoutException when timeout is exceeded
+            } catch (ExecutionException e) {
+                // The joiner reports a timeout as an ExecutionException whose
+                // cause is StructuredTaskScope.CancelledByTimeoutException.
             }
             System.out.println(task1.state());  // UNAVAILABLE
             System.out.println(task2.state());  // UNAVAILABLE
