@@ -4,9 +4,9 @@
 	<head>
 		<meta charset="utf-8">
 
-		<title>Functional programming with Java & VAVR</title>
+		<title>What value offer FP in the AI Age?</title>
 
-		<meta name="description" content="A web presentation about Functional programming with Java & VAVR">
+		<meta name="description" content="A web presentation about What value offer FP in the AI Age?">
 		<meta name="author" content="Juan Antonio Breña Moral">
 
 		<meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,19 +55,19 @@
 
 				<section data-background="#FFFFFF">
 					<section>
-						<h2 style="color: #336699">The standarized open ladder of <span style="color: #CC9900">Functional programming</span></h2>
-						<h2 style="color: #336699">with <span style="color: #CC9900">Java</span> & <span style="color: #CC9900">VAVR</span> (Level 1 2 3)</h2>
+						<h2 style="color: #336699">What value offer <span style="color: #CC9900">FP</span><br /> in the <span style="color: #CC9900">AI</span> Age?</h2>
 						<h3><span style="display: inline-block; color: black;  background: #DFFF6D; width:100px; width:170px;">#EYD</span></h3>
 						<i style="color: #CC9900">Juan Antonio Breña Moral</i>
-						<p>v0.4.0-SNAPSHOT</p>
-						<p></p>
+						<p>v0.5.0-SNAPSHOT</p>
 					</section>
 					<section>
 						<h2>Control version</h2>
 						<ol>
-							<li><a href="./annex/" target="_blank">Functional concepts (Pune - October 2019)</a></li>
+							<li><a href="./v010/" target="_blank">Functional concepts (Pune - October 2019)</a></li>
+							<li><a href="./v020/" target="_blank">Functional programming with Java & VAVR</a></li>
 							<li><a href="./v030/" target="_blank">Functional patterns (Brussels & Madrid - November 2019)</a></li>
-							<li><a href="#">Standardized Open Ladder of functional programming, Level 1 on Java (December 2019)</a></li>
+							<li><a href="./v040/" target="_blank">Standardized Open Ladder of functional programming, Level 1 on Java (December 2019)</a></li>
+							<li><a href="./index.html">What value offer FP in the AI Age? (Madrid - February 2027)</a></li>
 						</ol>
 					</section>
 					<section>
@@ -125,1882 +125,604 @@
 							</p>
 						</blockquote>
 					</section>
-					<!--
+					
                     <section>
                         <h2>Comfort zone</h2>
                         <img src="./images/comfort.jpg" width="50%">
                     </section>
-                    <section>
-                        <h2>Dunning–Kruger effect</h2>
-                        <img src="./images/dunning.jpg" width="60%">
-                        <p>
-                            <a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" target="_blank">Wikipedia</a>
-                        </p>
-                    </section>
-                    -->
+                    
                 </section>
-                <section data-background="#FFFFFF">
-                    <h2 style="color: black">Agenda</h2>
-                    <ol>
-                        <li>Goals</li>
-						<li>Functional programming</li>
-						<li>A Roadmap</li>
-						<li>SOLFP Level 1</li>
-						<li>SOLFP Level 2</li>
-						<li>SOLFP Level 3</li>
-                        <!--
-						<li>What are the limits with Java 8+?</li>
-						<li>VAVR Intro</li>
-                        <li>Functional programming concepts</li>
-
-						<li>Functional patterns</li>
-
-						-->
-
-						<li>Sharpening the axe</li>
-						<!--
-						<li>The next level</li>
-						<li>Pending stuff</li>
-						-->
-						<!--
-                        <li>References</li>
-                        -->
-                        <li>Acknowledgements</li>
-                        <li>Future talks</li>
-						<!-- <li>Questions & Answers</li> -->
-                    </ol>
-                </section>
-
+				<!-- Agenda -->
 				<section data-background="#FFFFFF">
+					<section>
+						<h2>Agenda</h2>
+						<ol style="font-size: 0.85em">
+							<li>Goals</li>
+							<li>Why this topic matters</li>
+							<li>FP as an engineering tool</li>
+							<li>Types as guardrails</li>
+							<li>From semantics to efficient execution</li>
+							<li>Improving efficiency in FP</li>
+							<li>From boxing to value objects</li>
+							<li>Example: a pricing pipeline</li>
+							<li>AI-assisted development</li>
+							<li>Closing</li>
+							<li>References</li>
+						</ol>
+					</section>
+				</section>
 
+				<!-- Goals -->
+				<section data-background="#FFFFFF">
 					<section>
 						<h2>Goals</h2>
 						<p>
-                        I wish the audience could:
+							I wish the audience could:
 						</p>
 						<ol>
-							<li>Explain the Standardized open ladder of functional programming</li>
-							<li>Use functional composition in the daily job</li>
-							<li>Design with better Types</li>
+							<li>Explain what FP brings to Enterprise Java development with AI Agents</li>
+							<li>Separate functional semantics from execution cost</li>
+							<li>Use pure functions and explicit rules to verify generated code</li>
 						</ol>
 					</section>
-					<!--
-					<section>
-						<h2>Goals</h2>
-						<p>
-							Is Java, a functional language?
-						</p>
-						<ol>
-							<li>Non-functional</li>
-							<li>Mostly functional</li>
-							<li>Purely functional</li>
-						</ol>
-					</section>
-					-->
 				</section>
 
-				<section data-background="#FFFFFF">
-					<!--
-                    https://www.infoq.com/articles/How-Functional-is-Java-8/
-                    https://www.beyondjava.net/java-8-functional-programming-language
-                    https://www.javaworld.com/article/3319078/functional-programming-for-java-developers-part-2.html
-                    https://ebaytech.berlin/declarative-concurrency-with-reactor-70507e04054a
-                    https://stackoverflow.com/questions/50431709/what-is-value-in-pure-functional-programming
-                    -->
-					<section>
-						<h2>Functional programming</h2>
-						<p>
-							<strong>functional programming is a programming paradigm</strong> style
-							of building the structure and elements of computer programs—that treats computation as
-							<strong>the evaluation of mathematical functions and avoids changing-state and mutable data.</strong>
-						</p>
-						<p>
-							You can model solutions using this paradigm with Scala, Clojure, Kotlin & Java in the JVM.
-						</p>
-						<p>
-							<a href="https://en.wikipedia.org/wiki/Functional_programming" target="_blank">Wikipedia</a>
-						</p>
-					</section>
-					<section>
-						<h2>Functional programming</h2>
-						<p>
-							<img src="./images/characteristics.png" width="50%" />
-						</p>
-					</section>
-					<section>
-						<h2>Functional programming</h2>
-						<h3>Java 8+</h3>
-						<ul>
-							<li>λ</li>
-							<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html" target="_">java.util.function.*</li>
-							<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html" target="_blank">java.util.stream.*</li>
-							<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html" target="_blank">Optional< T ></a></li>
-							<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html" target="_blank">CompletableFuture< T ></a></li>
-							<li><a href="https://cr.openjdk.java.net/~briangoetz/amber/pattern-match.html" target="_blank">Pattern Matching</a> (Java 14*)</li>
-							<li><a href="https://openjdk.java.net/jeps/360" target="_blank">Sealed types</a> & <a href="https://openjdk.java.net/jeps/359" target="_blank">Java records</a> (Java 14*)</li>
-						</ul>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional programming
-
-							### Maven dependency
-
-							https://mvnrepository.com/artifact/io.vavr/vavr
-							``` xml
-<dependency>
-    <groupId>io.vavr</groupId>
-    <artifactId>vavr</artifactId>
-    <version>${vavr.version}</version>
-</dependency>
-							```
-							Library weight: 876 KB
-						</script>
-					</section>
-					<section>
-						<h2>Functional programming</h2>
-						<h3>VAVR</h3>
-						<ul>
-							<li><strong>io.vavr.core: </strong><a href="https://github.com/vavr-io/vavr/tree/master/src-gen/main/java/io/vavr" target="_blank"> Tuple0-8, Function0-8, CheckedFunction0-8</a>, <a href="https://github.com/vavr-io/vavr/tree/master/src/main/java/io/vavr" target="_blank">Lazy</a></li>
-							<li><strong>io.vavr.control: </strong><a href="https://github.com/vavr-io/vavr/tree/master/src/main/java/io/vavr/control" target="_blank"> Option, Try, Either, Validation</a></li>
-							<li><a href="https://static.javadoc.io/io.vavr/vavr/0.10.2/io/vavr/collection/package-summary.html" target="_blank">io.vavr.collection</a>: Seq, Map, Set</li>
-							<li><strike>io.vavr.concurrency: Future</strike></li>
-						</ul>
-					</section>
-				</section>
-				<section data-background="#FFFFFF">
-
-					<section>
-						<h2>A roadmap</h2>
-						<h3>Standardized open ladder of functional programming</h3>
-						<p>
-							<img src="./images/lambda.png" width="20%" />
-						</p>
-						<p>
-							<a href="./roadmap.pdf" target="_blank">Further information</a>
-						</p>
-					</section>
-				</section>
+				<!-- Why this topic matters -->
 				<section data-background="#FFFFFF">
 					<section>
-						<h3>SOLFP Level 1</h3>
-						<p>
-							<strong>Agenda:</strong>
-						</p>
-						<ol>
-							<li>Immutable Data</li>
-							<li>Second-Order Functions</li>
-							<li><strike>Constructoring & Destructuring</strike></li>
-							<li>Function Composition</li>
-							<li>Lambdas</li>
-						</ol>
-					</section>
-					<section>
-						<h3>SOLFP Level 1</h3>
-						<p>
-							<strong>Skills:</strong>
-						</p>
-						<ol>
-							<li>Use second-order functions (map, filter, fold) on immutable data structures</li>
-							<!-- <li>Destructure values to access their components</li> -->
-							<li>Use data types to represent optionality</li>
-							<li>Read basic type signatures</li>
-							<li>Pass lambdas to second-order functions</li>
-						</ol>
-					</section>
-					<section>
-						<h2>Immutable Data</h2>
-                        <p>
-                            <a href="https://docs.oracle.com/javase/8/docs/api/java/util/package-summary.html" target="_blank">java.util.*</a>
-                        </p>
-						<img src="./images/javaCollection.png" width="50%">
-					</section>
-                    <section>
-                        <h2>Immutable Data</h2>
-                        <p>
-                            <a href="https://static.javadoc.io/io.vavr/vavr/0.10.2/io/vavr/collection/package-summary.html" target="_blank">io.vavr.collection.*</a>
-                        </p>
-						<img src="images/vavr_architecture.jpg" width="80%" />
-                    </section>
-					<section data-markdown>
-						<script type="text/template">
-							## Immutable Data
-
-							``` java
-var list = java.util.List.of(1, 2, 3).stream()
-.peek(System.out::println)
-.collect(toUnmodifiableList()); //Java 10
-//.collect(Collectors.collectingAndThen(
-//    Collectors.toList(),
-//    x -> Collections.unmodifiableList(x))); // Java 8
-
-Assertions.assertThrows(UnsupportedOperationException.class, () -> {
-	list.add(1); //Katacroker
-});
-
-							```
-
-							https://docs.oracle.com/javase/8/docs/api/java/util/List.html
-						</script>
-					</section>
-					<!--
-                    https://mincong-h.github.io/2019/02/13/vavr-list-vs-java-list/
-                    -->
-					<section data-markdown>
-						<script type="text/template">
-							## Immutable Data
-
-							``` java
-var animals = io.vavr.collection.List.of("🐱", "🐶");
-animals.append("🐕");
-
-then(animals.size()).isEqualTo(2);
-
-animals = animals.append("🐕");
-
-then(animals.size()).isEqualTo(3);
-then(animals)
-	.isEqualTo(io.vavr.collection.List.of("🐱", "🐶", "🐕"));
-
-							```
-
-							https://static.javadoc.io/io.vavr/vavr/0.10.2/io/vavr/collection/List.html
-						</script>
-					</section>
-					<section>
-						<h2>Immutable Data</h2>
-						<p>
-							Performance Characteristics of Vavr Collections
-						</p>
-						<img src="images/timeComplexity1.png" width="80%" />
-					</section>
-					<section>
-						<h2>Immutable Data</h2>
-						<p>
-							Performance Characteristics of Vavr Collections
-						</p>
-						<img src="images/timeComplexity2.png" width="70%" />
-					</section>
-					<section>
-						<h2>Constructoring & Destructuring</h2>
-						<p>
-							Destructuring is a special syntax that allows us to “unpack” arrays or objects
-							into a bunch of variables.
-						</p>
-						<!--
-	https://www.javacodegeeks.com/2014/12/tuple-and-entry-destructuring.html
-	https://stackoverflow.com/questions/56586093/java-object-destructuring
-	https://kotlinlang.org/docs/reference/multi-declarations.html
-	https://opencredo.com/blogs/the-destructor-pattern/
-						-->
-					</section>
-					<!--
-					<section data-markdown>
-						<script type="text/template">
-							## Constructoring & Destructuring
-
-							### Destructuring
-							``` javascript
-let arr = ["Juan Antonio", "40"]
-
-// destructuring assignment
-let [firstName, age] = arr;
-
-alert(firstName); // Juan Antonio
-alert(age);  // 40
-							```
-						</script>
-					</section>
-					-->
-					<!--
-					https://kotlinlang.org/docs/reference/multi-declarations.html
-					https://www.baeldung.com/kotlin-destructuring-declarations
-					https://cr.openjdk.java.net/~briangoetz/amber/pattern-match.html
-					-->
-					<section data-markdown>
-						<script type="text/template">
-							## Constructoring & Destructuring
-
-							### Destructuring
-							``` kotlin
-data class Person(val name: String, val age: Int)
-
-fun main() {
-
-	val person = Person("Juan Antonio", 40)
-
-	//Destructuring
-	val (name, age) = person
-	println(name)
-	println(age)
-}
-							```
-						</script>
-					</section>
-					<!--
-					<section>
-						<h2>Functional composition</h2>
-						<img src="./images/waterTap.jpg">
-					</section>
-					-->
-					<section>
-						<h2>Functional composition</h2>
-						<p>
-							Function composition is a mechanism to combine simple functions to build more complicated ones.
-						</p>
-						<p>
-							The ability to easily compose functions encourages factoring (breaking apart) functions for maintainability and code reuse.
-						</p>
-					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Synchronous
-							``` java
-/**
-* https://projecteuler.net/problem=20
-* Problem 20: Factorial digit sum
-* n! means n (n 1) ... 3 2 1
-*
-* For example, 10! = 10   9   ...   3   2   1 = 3628800,
-*
-* and the sum of the digits in the number 10! is
-* 3 + 6 + 2 + 8 + 8 + 0 + 0 = 27.
-*
-* Find the sum of the digits in the number 100!
-*
-*/
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Synchronous
-							``` java
-public Long javaSolution(Long limit) {
-
-	BigDecimal factorial = BigDecimal.valueOf(limit);
-	for(long x = limit -1; x > 0; x--) {
-		factorial = factorial.multiply(BigDecimal.valueOf(x));
-	}
-
-	String strFactorial = factorial.toString();
-	long sum = 0L;
-	for(int x = 0; x < strFactorial.length(); x++) {
-		String digit = String.valueOf((char) strFactorial.charAt(x));
-		sum += Long.valueOf(digit);
-	}
-	return sum;
-}
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Synchronous
-							``` java
-public Long javaStreamSolution(Long limit) {
-	//Functor composition
-	return factorial
-		.andThen(sumDigits)
-		.apply(limit);
-}
-
-public Long JavaStreamSolution2(Long limit) {
-	//Monad composition
-	return Stream.of(limit)
-		.map(factorial)
-		.map(sumDigits)
-		.findAny() //Optional<Long>
-		.get(); //You need to be confident
-}
-								```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Synchronous
-							``` java
-Function<Long, BigInteger> factorial = limit ->
-	LongStream.iterate(limit, i -> i - 1)
-	.limit(limit)
-	.mapToObj(BigInteger::valueOf)
-	.reduce((n1, n2) -> n1.multiply(n2))
-	.get();
-
-Function<BigInteger, Long> sumDigits = value -> value.toString().chars()
-	.mapToObj(c -> String.valueOf((char) c))
-	.mapToLong(Long::valueOf)
-	.reduce(0L, Long::sum);
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Synchronous
-							``` java
-public Mono<Long> ReactorSolution(Long limit) {
-
-	return Mono.just(limit)
-		.map(factorial)
-		.map(sumDigits);
-}
-								```
-						</script>
-					</section>
-					<!--
-                                        <section data-markdown>
-                                            <script type="text/template">
-                                                ## Functional composition
-
-                                                ``` java
-                    @Test
-                    public void andThenTest() {
-
-                        Function<Integer, Integer> multiply = (value) -> value * 2;
-                        Function<Integer, Integer> add      = (value) -> value + 3;
-                        Function<Integer, Integer> multiplyThenAdd =
-                            multiply.andThen(add);
-
-                        Integer result2 = multiplyThenAdd.apply(3);
-
-                        then(result2).isEqualTo(9);
-                    }
-
-                                                ```
-                                            </script>
-                                        </section>
-                                        <section data-markdown>
-                                            <script type="text/template">
-                                                ## Functional composition
-
-                                                ``` java
-                    @Test
-                    public void thenComposeTest() {
-
-                        Function<Integer, Integer> multiply = (value) -> value * 2;
-                        Function<Integer, Integer> add      = (value) -> value + 3;
-                        Function<Integer, Integer> addThenMultiply =
-                            multiply.compose(add);
-
-                        Integer result1 = addThenMultiply.apply(3);
-
-                        then(result1).isEqualTo(12);
-                    }
-
-                                                ```
-                                            </script>
-                                        </section>
-                    -->
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` gherkin
-Feature: Consume some REST God Services
-
-Background: Decimal representation of `Zeus` is 122101117115
-
-Scenario: Consume the APIs in a Happy path scenario
-	Given a list of REST API about Greek, Roman & Nordic
-	When  call and retrieve all API info
-	Then  filter by god starting with `n`
-	And   convert the names into a decimal format
-	And   sum
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-public BigInteger JavaStreamSolution() {
-
-	return fetchListAsync
-		.andThen(filterGods)
-		.andThen(sum)
-		.apply(listOfGods);
-}
-							```
-						</script>
-					</section>
-					<!--
-                    <section data-markdown>
-                        <script type="text/template">
-                            ## Functional composition
-
-                            ### Asynchronous
-                            ``` java
-Function<URL, CompletableFuture<String>> fetchAsync = address -> {
-
-    LOGGER.info("Thread: {}", Thread.currentThread().getName());
-    return CompletableFuture
-        .supplyAsync(() ->
-            fetch.andThen(log).apply(address), executor)
-        .exceptionally(ex -> {
-            LOGGER.error(ex.getLocalizedMessage(), ex);
-            return DEFAULT_FETCH_ERROR;
-        })
-        .completeOnTimeout(DEFAULT_FETCH_ERROR, TIMEOUT, TimeUnit.SECONDS);
-};
-
-                            ```
-                        </script>
-                    </section>
-                    -->
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-Function<URL, CompletableFuture<String>> fetchAsyncJ8 = address -> {
-
-	LOGGER.info("Thread: {}", Thread.currentThread().getName());
-	return CompletableFuture
-		.supplyAsync(() ->
-			fetch.andThen(log).apply(address), executor)
-		.handle((response, ex) -> {
-			if(!Objects.isNull(ex)) {
-				LOGGER.error(ex.getLocalizedMessage(), ex);
-				return DEFAULT_FETCH_ERROR;
-			}
-			return response;
-		});
-};
-								```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-Function<List<String>, Stream<String>> fetchListAsyncJ8 = s -> {
-	List<CompletableFuture<String>> futureRequests = s.stream()
-		.map(toURL.andThen(fetchAsyncJ8))
-		.collect(toList());
-
-	return futureRequests.stream()
-		.map(cf -> {
-			try {
-				return cf.get(TIMEOUT, TimeUnit.SECONDS);
-			} catch (InterruptedException | ExecutionException | TimeoutException e) {
-				return DEFAULT_FETCH_ERROR;
-			}
-		})
-		.flatMap(serialize);
-	};
-
-									```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous (Java 9+)
-							``` java
-Function<URL, CompletableFuture<String>> fetchAsync2 = address -> {
-
-	LOGGER.info("Thread: {}", Thread.currentThread().getName());
-	return CompletableFuture
-		.supplyAsync(() -> fetch.andThen(log).apply(address), executor)
-		.orTimeout(TIMEOUT, TimeUnit.SECONDS)
-		.handle((response, ex) -> {
-			if(!Objects.isNull(ex)) {
-				LOGGER.error(ex.getLocalizedMessage(), ex);
-				return DEFAULT_FETCH_ERROR;
-			}
-			return response;
-		});
-	};
-
-								```
-						</script>
-					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-Function<List<String>, Stream<String>> fetchListAsync = s -> {
-	List<CompletableFuture<String>> futureRequests = s.stream()
-		.map(toURL.andThen(fetchAsync2))
-		.collect(toList());
-
-	return futureRequests.stream()
-		.map(CompletableFuture::join)
-		.flatMap(serialize);
-};
-									```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-public Mono<BigInteger> reactorSolution() {
-
-	return Flux.fromIterable(config.getList())
-		.flatMap(asyncFetchFlux)
-		.filter(godStartingByn)
-		.transform(sumFlux)
-		.doOnError(ex -> LOGGER.warn(ex.getLocalizedMessage(), ex))
-		.onErrorReturn(BigInteger.ZERO)
-		.next();
-}
-								```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-Function<String, Flux<String>> asyncFetchFlux = list -> {
-
-	return Flux.just(list)
-		.publishOn(scheduler)
-		.map(i -> toURL.andThen(fetch).apply(i))
-		.timeout(Duration.ofSeconds(config.getTimeout()), DEFAULT_FALLBACK)
-		.log()
-		.flatMap(serializeFlux)
-		.onErrorResume(ex -> DEFAULT_FALLBACK);
-	};
-
-	Function<Flux<String>, Mono<BigInteger>> sumFlux = ls -> ls
-		.map(toDigits.andThen(concatDigits).andThen(BigInteger::new))
-		.reduce(BigInteger.ZERO, (l1, l2) -> l1.add(l2));
-
-									```
-						</script>
-					</section>
-					<!--
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-private CompletableFuture<Integer> cf(Integer param)  {
-
-	return new CompletableFuture<>()
-		.supplyAsync(() -> 1 + param)
-		.handle((result, ex) -> {
-			if(!Objects.isNull(ex)) {
-				LOGGER.info("{}", 99);
-				return 99;
-			}
-			LOGGER.info("{}", result);
-			return result;
-		});
-}
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functional composition
-
-							### Asynchronous
-							``` java
-@Test
-public void composeTest() {
-
-	then(this.cf(1)
-		.thenCompose(cfResult -> cf(cfResult))
-		.thenCompose(cfResult2 -> cf(cfResult2))
-		.join())
-		.isEqualTo(4);
-}
-
-							```
-						</script>
-					</section>
--->
-					<!--
-https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html
-https://www.oracle.com/technical-resources/articles/java/architect-lambdas-part1.html
-https://www.oracle.com/technical-resources/articles/java/architect-lambdas-part2.html
-https://www.baeldung.com/exceptions-using-vavr
-					-->
-					<section>
-						<h2>Lambdas</h2>
-						<p>
-Lambda expressions provide a clear and concise way to represent
-one method interface using an expression.
-						</p>
-					</section>
-					<section>
-						<h2>Lambdas</h2>
-						<p>
-							java.util.function.*
-						</p>
+						<h2>Why this topic matters</h2>
 						<ul>
-							<li>Predicate: A property of the object passed as argument</li>
-							<li>Consumer: An action to be performed with the object passed as argument</li>
-							<li>Function: Transform a T to a U</li>
-							<li>Supplier: Provide an instance of a T (such as a factory)</li>
-							<li>UnaryOperator: A unary operator from T -> T</li>
-							<li>BinaryOperator: A binary operator from (T, T) -> T</li>
+							<li>AI tools now write a growing share of our Java code</li>
+							<li>Producing code got faster; understanding it did not</li>
+							<li>We still need code that is predictable, testable and efficient</li>
 						</ul>
 					</section>
+					<section>
+						<h2>The question</h2>
+						<p>
+							<strong>What practical value can functional programming bring to Java development in the AI age?</strong>
+						</p>
+					</section>
 				</section>
+
+				<!-- Functional programming as an engineering tool -->
 				<section data-background="#FFFFFF">
 					<section>
-						<h3>SOLFP Level 2</h3>
-						<p>
-							<strong>Agenda:</strong>
-						</p>
-						<ol>
-							<li>Algebraic Data Types (Java 14*)</li>
-							<li>Pattern Matching (Java 14*)</li>
-							<li><strike>General Recursion</strike></li>
-							<li><strike>Type Classes, instances, & Laws</strike></li>
-							<li><strike>Lower-Order Abstractions (Equal, Semigroup, Monoid, etc)</strike></li>
-							<li>Referential Transparency & Totality</li>
-							<li>Higher-Order Functions</li>
-							<li>Partial-Application, Currying<strike>, & Point-Free Style</strike></li>
-						</ol>
-					</section>
-					<section>
-						<h3>SOLFP Level 2</h3>
-						<p>
-							<strong>Skills:</strong>
-						</p>
-						<ol>
-							<li>Solve problems without nulls, exceptions, or type casts</li>
-							<li><strike>Process & transform recursive data structures using recursion</strike></li>
-							<li>Able to use functional programming “in the small”</li>
-							<li>Write basic monadic code for a concrete monad</li>
-							<!-- <li>Create type class instances for custom data types</li> -->
-							<li>Model a business domain with ADTs</li>
-							<li>Write functions that take and return functions</li>
-							<!-- <li>Reliably identify & isolate pure code from impure code</li>-->
-							<!-- <li>Avoid introducing unnecessary lambdas & named parameters</li> -->
-						</ol>
-					</section>
-				</section>
-                <!--
-                https://ericdouglas.github.io/2016/12/04/functional-programming-study-plan/
-                http://fantasyland.institute/labs/
-                http://lambdaconf.us/downloads/documents/lambdaconf_slfp.pdf
-                https://hub.packtpub.com/a-five-level-learning-roadmap-for-functional-programmers/
-                https://lorgonblog.wordpress.com/2008/09/22/how-does-functional-programming-affect-the-structure-of-your-code/
-                -->
-                <section data-background="#FFFFFF">
-					<section>
-						<h3>SOLFP Level 3</h3>
-						<p>
-							<strong>Agenda:</strong>
-						</p>
-						<ol>
-							<li><strike>Generalized Algebraic Data Types</strike></li>
-							<li><strike>Higher-Kinded Types</strike></li>
-							<li><strike>Rank-N Types</strike></li>
-							<li>Folds<strike> & Unfolds</strike></li>
-							<li>Higher-Order abstractions (Category, Functor, Monad)</li>
-							<li>Basic Optics</li>
-							<li>Efficient Persistent Data Structures</li>
-							<li>Embedded DSLs using Combinators</li>
-						</ol>
-					</section>
-					<section>
-						<h3>SOLFP Level 3</h3>
-						<p>
-							<strong>Skills:</strong>
-						</p>
-						<ol>
-							<!-- <li>Able to use functional programming “in the large”</li> -->
-							<li>Test code using generators and properties</li>
-							<li>Write imperative code in a purely functional way through monads</li>
-							<!-- <li>Use popular purely functional libraries to solve business problems</li> -->
-							<li>Separate decision from effects</li>
-							<li>Write a simple custom lawful monad</li>
-							<li>Write production medium-sized projects</li>
-							<li>Use lenses & prisms to manipulate data</li>
-							<li>Simplify types by hiding irrelevant data with existentials</li>
-						</ol>
-					</section>
-					<section>
-						<h3>SOLFP Level 3</h3>
-						<img src="./images/theFinalFrontier.jpg" width="40%" />
-					</section>
-				</section>
-
-					<!--
-                    <section>
-                        <h3>Proficient</h3>
-                        <ol>
-                            <li>Codata</li>
-                            <li>(Co)Recursion Schemes</li>
-                            <li>Advanced Optics</li>
-                            <li>Dual Abstractions (Comonad)</li>
-                            <li>Monad Transformers</li>
-                            <li>Free Monads & Extensible Effects</li>
-                            <li>Advanced Functors (Exponential, Profunctors, Contravariant)</li>
-                            <li>Embedded DSLs using GADTs, Finally Tagless</li>
-                            <li>Advanced Monads (Continuation, Logic)</li>
-                            <li>Type Families, Functional Dependencies</li>
-                        </ol>
-                    </section>
-                    -->
-					<!--
-                    SKILLS
-                    Design a minimally-powerful monad transformer stack
-                    Write concurrent and streaming programs
-                    Use purely functional mocking in tests
-                    Use type classes to modularly model different effects
-                    Recognize type patterns & abstract over them
-                    Use functional libraries in novel ways
-                    Use optics to manipulate state
-                    Write custom lawful monad transformers
-                    Use free monads / extensible effects to separate concerns
-                    Encode invariants at the type level
-                    Effectively use FDs / type families to create safer code
-                    -->
-					<!--
-                    <section>
-                        <h3>Expert</h3>
-                        <ol>
-                            <li>Kind Polymorphism</li>
-                            <li>Generic Programming</li>
-                            <li>Type-Level Programming</li>
-                            <li>Dependent-Types, Singleton Types</li>
-                            <li>Category Theory</li>
-                            <li>Graph Reduction</li>
-                            <li>Higher-Order Abstract Syntax</li>
-                            <li>Profunctor Optics</li>
-                        </ol>
-                    </section>
-                    -->
-<!--
-SKILLS
-Design a generic, lawful library with broad appeal
-Prove properties manually using equational reasoning
-Design & implement a new functional programming language
-Create novel abstractions with laws
-Write distributed systems with certain guarantees
-Use proof systems to formally prove properties of code
-Create libraries that do not permit invalid states
-Use dependent-typing to prove more properties at compile-time
-Understand deep relationships between different concepts
-Profile, debug, & optimize purely functional code with minimal sacrifices
--->
-
-
-                <!--
-                <section data-background="#FFFFFF">
-
-
-
-
-                    -->
-<!--
-To understand the concept
-https://slides.com/mariusju/adts/fullscreen#/
-https://www.slideshare.net/debasishg/qconny-12/
-https://manishearth.github.io/blog/2017/03/04/what-are-sum-product-and-pi-types/
--->
-					<!--
-					<section>
-						<h2>Algebraic Data Types (ADTs)</h2>
-						<p>
-							Algebraic Data Types, or ADTs for short, are powerful in representing the data model
-							in a concise and transparent way.
-						</p>
+						<h2>FP as an engineering tool</h2>
 						<ul>
-							<li>Sum types</li>
-							<li>Product types</li>
-						</ul>
-
-					</section>
-					<section>
-						<h2>Algebraic Data Types (ADTs)</h2>
-						<h3>Sum types</h3>
-						<p>
-							Sum types can be seen as types that capture state.
-							technically, they are formed by a sealed base interface and two or more final implementations.
-						</p>
-						<ul>
-							<li>Option</li>
-							<li>Either</li>
-							<li>Try</li>
-							<li>VAVR Stream</li>
-							<li>VAVR List</li>
+							<li><strong>Pure functions:</strong> the same input always gives the same output</li>
+							<li><strong>Immutable data:</strong> no hidden state changes</li>
+							<li><strong>Referential transparency:</strong> replace a call with its result</li>
+							<li><strong>Explicit effects:</strong> I/O stays at the edges</li>
 						</ul>
 					</section>
 					<section>
-						<h2>Algebraic Data Types (ADTs)</h2>
-						<h3>Product types</h3>
-						<p>
-							Product types are different, they cannot have different states.
-							The values can be seen as indexed values.
-						</p>
-						<ul>
-							<li>Tuple</li>
-						</ul>
-					</section>
-					<section>
-						<h2>Sum types</h2>
-						<ul>
-							<li>Option</li>
-							<li>Either</li>
-							<li>Try</li>
-							<li>VAVR Stream</li>
-							<li>VAVR List</li>
-						</ul>
-					</section>
-					<section>
-						<h2>Sum types / Option</h2>
-						<p>
-							Option is a monadic container type which represents an optional value.
-							Instances of Option are either an instance of Option.Some
-							or the singleton Option.None.
-						</p>
-						<a href="https://static.javadoc.io/io.vavr/vavr/0.10.0/io/vavr/control/Option.html" target="_blank">Javadocs</a>
-					</section>
-					<section>
-						<h2>Sum types / Option</h2>
-						<img src="./images/option.png" />
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Sum types / Option
-
-							``` java
-							@Test
-							public void optionTest1() {
-							Option<String> noneOption = Option.of(null);
-								Option<String> someOption = Option.of("val");
-
-									then(noneOption).isEqualTo(Option.none());
-									then(someOption).isEqualTo(Option.some("val"));
-									}
-
-									```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Sum types / Option
-
-							``` java
-							@Test
-							public void optionTest2() {
-							String name = null;
-							Option<String> nameOption = Option.of(name);
-
-								then(nameOption.getOrElse("string")).isEqualTo("string");
-								}
-
-								```
-						</script>
-					</section>
-					<section>
-						<h2>Sum types / Either</h2>
-						<p>
-							Either represents a value of two possible types.
-							An Either is either a Either.Left or a  Either.Right.
-						</p>
-						<p>
-							By convention, the Left signifies a failure case result
-							and the Right signifies a success.
-						</p>
-						<a href="https://static.javadoc.io/io.vavr/vavr/0.10.0/io/vavr/control/Either.html" target="_blank">Javadocs</a>
-					</section>
-					<section>
-						<h2>Sum types / Either</h2>
-						<img src="./images/either.png" />
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Sum types / Either
-
-							``` java
-							Either<String, Integer> examValidation(int result) {
-							if (result < 50) {
-							return Either.left("Result not acceptable");
-							} else {
-							return Either.right(result);
-							}
-							}
-
-							@Test
-							public void given_someExamResults_when_validate_then_expectedResults() {
-
-							then(examValidation(49).isLeft()).isTrue();
-							then(examValidation(50).isLeft()).isFalse();
-							then(examValidation(50).isRight()).isTrue();
-							then(examValidation(60).isRight()).isTrue();
-							}
-
-							```
-						</script>
-					</section>
-					<section>
-						<h2>Sum types / Try</h2>
-						<p>
-							The Try control gives us the ability write safe code without
-							focusing on try-catch blocks in the presence of exceptions.
-						</p>
-						<a href="https://static.javadoc.io/io.vavr/vavr/0.10.0/io/vavr/control/Try.html" target="_blank">Javadocs</a>
-					</section>
-					<section>
-						<h2>Sum types / Try</h2>
-						<img src="./images/try.png" />
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Sum types / Try
-
-							``` java
-							@Test
-							public void given_unsafeMethod_when_executeMethod_thenKataKrokerTest() {
-
-							Function2<Integer, Integer, Integer> unsafeDivide =
-							(a, b) -> a / b;
-							Try<Integer> result =
-								Try.of(() -> unsafeDivide.apply(1, 0));
-
-								then(result.isFailure()).isTrue();
-								}
-
-								```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Sum types / Try
-
-							``` java
-							@Test
-							public void given_unsafeMethod_when_executeMethod_thenSameKataKrokerBehaviourTest() {
-
-							Function2<Integer, Integer, Integer> unsafeDivide =
-							(a, b) -> a / b;
-							Try<Integer> result =
-								Try.of(() -> unsafeDivide.apply(1, 0));
-								result.getOrElse(-1);
-
-								then(result.isFailure()).isTrue();
-								}
-
-								```
-						</script>
-					</section>
-					<section>
-						<h2>Product types</h2>
-						<ul>
-							<li>Tuple</li>
-						</ul>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Product types / Tuple
-
-							``` java
-							// (Java, 8)
-							Tuple2<String, Integer> java8 = Tuple.of("Java", 8);
-
-							// "Java"
-							String s = java8._1;
-
-							// 8
-							Integer i = java8._2;
-
-							Tuple2<String, Integer> that = java8.map(
-							s -> s.substring(2) + "vr",
-							i -> i / 8
-							);
-							```
-						</script>
-					</section>
-					<section>
-						<h2>Functors</h2>
-						<p>
-							Functional programming is all about values and transformation of values using functions.
-							Java 8 just provides a Function which accepts one parameter and a BiFunction which accepts two parameters.
-							Vavr provides functions up to a limit of 8 parameters.
-							The functional interfaces are of called Function0, Function1, Function2, Function3 and so on.
-							If you need a function which throws a checked exception you can use CheckedFunction1, CheckedFunction2 and so on.
-						</p>
-					</section>
-
-					<section>
-						<h2>Functors</h2>
-						<p>
-							In fact Vavr functional interfaces are Java 8 functional interfaces on steroids.
-							They also provide features like:
-						</p>
-						<ul>
-							<li>Composition</li>
-							<li>Lifting</li>
-							<li>Partial application</li>
-							<li>Currying</li>
-							<li>Memoization</li>
-						</ul>
-					</section>
-					<section>
-						<h2>Functors / Composition</h2>
-						<p>
-							You can compose functions.
-							In mathematics, function composition is the application of one function to the result of another
-							to produce a third function.
-							For instance, the functions f : X → Y and g : Y → Z can be composed to yield
-							a function h: g(f(x)) which maps X → Z.
-						</p>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Composition
-
-							``` java
-							@Test
-							public void andThenTest() {
-
-							Function1<Integer, Integer> plusOne =
-							a -> a + 1;
-							Function1<Integer, Integer> multiplyByTwo =
-							a -> a * 2;
-							Function1<Integer, Integer> add1AndMultiplyBy2 =
-							plusOne.andThen(multiplyByTwo);
-
-							then(add1AndMultiplyBy2.apply(2)).isEqualTo(6);
-							}
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Composition
-
-							``` java
-							@Test
-							public void composeTest() {
-
-							Function1<Integer, Integer> plusOne =
-							a -> a + 1;
-							Function1<Integer, Integer> multiplyByTwo =
-							a -> a * 2;
-							Function1<Integer, Integer> add1AndMultiplyBy2 =
-							multiplyByTwo.compose(plusOne);
-
-							then(add1AndMultiplyBy2.apply(2)).isEqualTo(6);
-							}
-							```
-						</script>
-					</section>
-					<section>
-						<h2>Functors / Lifting</h2>
-						<p>
-							The term partial function comes from mathematics.
-							A partial function from X to Y is a function f: X′ → Y, for some subset X′ of X.
-							It generalizes the concept of a function f: X → Y by not forcing f to map every element of X to an element of Y.
-							That means a partial function works properly only for some input values.
-						</p>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Lifting
-
-							``` java
-							@Test
-							public void liftExample1Test() {
-
-							Function2<Integer, Integer, Integer> divide =
-							(a, b) -> a / b;
-							Function2<Integer, Integer, Option<Integer>> safeDivide =
-								Function2.lift(divide);
-
-								Option<Integer> d1 = safeDivide.apply(1, 0);
-									Option<Integer> d2 = safeDivide.apply(4, 2);
-
-										then(d1).isEqualTo(Option.none());
-										then(d2).isEqualTo(Option.some(2));
-										}
-										```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Lifting
-
-							``` java
-							Function2<Integer, Integer, Integer> sum = (first, second) -> {
-							if (first < 0 || second < 0) {
-							throw new IllegalArgumentException("Only positive integers are allowed");
-							}
-							return first + second;
-							};
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Lifting
-
-							``` java
-							@Test
-							public void liftExample2Test() {
-
-							Function2<Integer, Integer, Option<Integer>> sumSafe =
-								Function2.lift(sum);
-
-								Option<Integer> s1 = sumSafe.apply(-1, 2);
-									Option<Integer> s2 = sumSafe.apply(1, 2);
-
-										then(s1).isEqualTo(Option.none());
-										then(s2).isEqualTo(Option.some(3));
-										}
-										```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Lifting
-
-							``` java
-							@Test
-							public void liftExample3Test() {
-
-							long validSumCounter = IntStream.iterate(-5, i -> i + 1)
-							.takeWhile(i -> i < 10)
-							.mapToObj(i -> sumSafe.apply(i, 1))
-							.filter(Option::isDefined)
-							.peek(System.out::println)
-							.count();
-
-							then(validSumCounter).isEqualTo(10);
-							}
-							```
-						</script>
-					</section>
-					<section>
-						<h2>Functors / Partial application</h2>
-						<p>
-							Partial application allows you to derive a new function from an existing one by fixing some values.
-							You can fix one or more parameters, and the number of fixed parameters defines the arity of
-							the new function such that new arity = (original arity - fixed parameters).
-							The parameters are bound from left to right.
-						</p>
-					</section>
-					<section>
-						<h2>Functors / Currying</h2>
-						<p>
-							Currying is a technique to partially apply a function by fixing a value for one of the parameters,
-							resulting in a Function1 function that returns a Function1.
-							When a Function2 is curried, the result is indistinguishable from the partial application
-							of a Function2 because both result in a 1-arity function.
-						</p>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Currying
-
-							``` java
-							Function2<Integer, Integer, Integer> sum = (a, b) -> a + b;
-							Function1<Integer, Integer> add2 = sum.curried().apply(2);
-
-							then(add2.apply(4)).isEqualTo(6);
-
-							Function3<Integer, Integer, Integer, Integer> sum = (a, b, c) -> a + b + c;
-							final Function1<Integer, Function1<Integer, Integer>> add2 = sum.curried().apply(2);
-
-							then(add2.apply(4).apply(3)).isEqualTo(9);
-							```
-						</script>
-					</section>
-					<section>
-						<h2>Functors / Memoization</h2>
-						<p>
-							Memoization is a form of caching.
-							A memoized function executes only once and then returns the result from a cache.
-						</p>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Functors / Memoization
-
-							``` java
-							Function0<Double> hashCache =
-								Function0.of(Math::random).memoized();
-
-								double randomValue1 = hashCache.apply();
-								double randomValue2 = hashCache.apply();
-
-								then(randomValue1).isEqualTo(randomValue2);
-								```
-						</script>
-					</section>
-				-->
-				<!--
-				</section>
-				-->
-
-				<!--
-				<section data-background="#FFFFFF">
-					<section>
-						<h2>Functional Concepts</h2>
-						<ol>
-							<li>Eager vs Lazy</li>
-							<li>Mutable vs Immutable</li>
-							<li>Pure vs Impure functions</li>
-                            <li>Side effects</li>
-							<li>List manipulation</li>
-
-							<li>Equational reasoning</li>
-							<li>Functional composition</li>
-							<li>Referential Transparency</li>
-							<li>Monads</li>
-							<li>Effects</li>
-
-						</ol>
-					</section>
-					<section>
-						<h2>Eager vs Lazy</h2>
+						<h2>Why it helps with AI code</h2>
 						<table>
 							<thead>
-							<tr>
-								<th>Concept</th>
-								<th>Description</th>
-							</tr>
+								<tr><th>Property</th><th>What you gain</th></tr>
 							</thead>
 							<tbody>
-							<tr>
-								<td>Lazy</td>
-								<td>Refers to the delaying of the evaluation of an operation until it is needed.
-								</td>
-							</tr>
-							<tr>
-								<td>Eager</td>
-								<td>An operation is executed as soon as it is encountered.
-								</td>
-							</tr>
+								<tr><td>Explicit inputs and outputs</td><td>Review a function on its own</td></tr>
+								<tr><td>Deterministic behavior</td><td>Tests that fail for one reason</td></tr>
+								<tr><td>No hidden state</td><td>Refactor one piece at a time</td></tr>
 							</tbody>
 						</table>
 					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Eager vs Lazy
-
-							``` java
-System.out.println("First");
-List<Integer> list = List.of(1,2,3);
-Consumer<Integer> print = System.out::println;
-Integer eager = list.stream()
-	.peek(print)
-	.reduce(0, (i1, i2) -> i1 + i2); // eager
-
-System.out.println("Second");
-Supplier<Integer> lazy = () -> list.stream()
-	.peek(print)
-	.reduce(0, (i1, i2) -> i1 + i2); // lazy
-
-then(eager).isEqualTo(lazy.get());
-System.out.println("Second computation");
-then(eager).isEqualTo(lazy.get());
-
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Eager vs Lazy
-
-							``` java
-Lazy<Double> lazy = Lazy.of(Math::random);
-then(lazy.isEvaluated()).isFalse();
-
-double val1 = lazy.get();
-then(lazy.isEvaluated()).isTrue();
-
-double val2 = lazy.get();
-then(val1).isEqualTo(val2);
-
-								```
-						</script>
-					</section>
 					<section>
-						<h2>Mutable vs Immutable</h2>
-						<img src="./images/javaCollection.png">
-					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Mutable vs Immutable
-
-							``` java
-var list = java.util.List.of(1, 2, 3).stream()
-	.peek(System.out::println)
-	.collect(toUnmodifiableList()); //Java 10
-	//.collect(Collectors.collectingAndThen(
-	//    Collectors.toList(),
-	//    x -> Collections.unmodifiableList(x))); // Java 8
-
-Assertions.assertThrows(UnsupportedOperationException.class, () -> {
-	list.add(1); //Katacroker
-});
-
-							```
-						</script>
-					</section>
-
-                    //https://mincong-h.github.io/2019/02/13/vavr-list-vs-java-list/
-
-					<section data-markdown>
-						<script type="text/template">
-							## Mutable vs Immutable
-
-							``` java
-var animals = io.vavr.collection.List.of("🐱", "🐶");
-animals.append("🐕");
-
-then(animals.size()).isEqualTo(2);
-
-animals = animals.append("🐕");
-
-then(animals.size()).isEqualTo(3);
-then(animals)
-    .isEqualTo(io.vavr.collection.List.of("🐱", "🐶", "🐕"));
-
-							```
-						</script>
-					</section>
-
-
-
-					<section>
-						<h2>Pure vs Impure functions</h2>
-						<p>
-							Characteristics of Pure Function:
-						</p>
+						<h2>FP and OOP together</h2>
 						<ul>
-							<li>The return value of the pure functions solely depends on its arguments Hence, if you call the pure functions with the same set of arguments, you will always get the same return values.</li>
-                            <li>They do not have any <strong>side effects</strong> like network or database calls</li>
-							<li>They do not mod­ify the arguments which are passed to them</li>
+							<li><strong>Objects</strong> give structure: modules, boundaries, infrastructure</li>
+							<li><strong>Functions</strong> give the logic: rules and transformations</li>
+						</ul>
+						<p>
+							FP complements object-oriented design. It does not replace it.
+						</p>
+					</section>
+					<section>
+						<h2>Side effects</h2>
+						<ul>
+							<li>Concurrency, I/O, cancellation and failure are effects: make them visible</li>
+							<li>Keep pure computations apart from task coordination</li>
+							<li>Pass immutable inputs and results between tasks</li>
 						</ul>
 					</section>
-                    <section>
-                        <h2>Side Effects</h2>
-                        <img src="./images/side-effect.jpg">
-                        <p>
-                            A side effect is any application state change that is observable outside
-                            the called function other than its return value.
-                        </p>
-                    </section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Pure vs Impure functions
-
-							Imperative
-
-							``` java
-private Double impureFunc(Integer value) { return Math.random() * value; };
-private Double pureFunc(Integer value) { return Double.valueOf(value * value); };
-
-private void imperativeStyle() {
-var impureOutput = new ArrayList<>();
-for(var i = 0; i < 5; i++){
-	impureOutput.add(impureFunc(5));
+					<!--
+					<section>
+						<h2>CompletableFuture</h2>
+<pre><code class="java" data-trim>
+CompletableFuture&lt;Long&gt; quote() {
+    var price = supplyAsync(() -&gt; loadPrice());
+    var percent = supplyAsync(() -&gt; loadDiscount());
+    return price
+        .thenCombine(percent,
+            (c, p) -&gt; discount(p).applyAsLong(c)) // pure
+        .orTimeout(2, SECONDS);
 }
-var pureOutput = new ArrayList<>();
-for(var i = 0; i < 5; i++){
-	pureOutput.add(pureFunc(5));
+</code></pre>
+						<ul>
+							<li>Compose async results with <code>thenApply</code>, <code>thenCompose</code> and <code>thenCombine</code></li>
+							<li>Failure and timeout travel with the value</li>
+							<li>If one task fails, the other keeps running</li>
+						</ul>
+						<p>
+							<small>Since Java 8: <a href="https://openjdk.org/jeps/155" target="_blank">JEP 155</a> · <code>orTimeout</code> since Java 9: <a href="https://openjdk.org/jeps/266" target="_blank">JEP 266</a></small>
+						</p>
+					</section>
+					-->
+					<section>
+						<h2>Structured concurrency</h2>
+<pre><code class="java" data-trim>
+long quote() throws Exception {
+    try (var scope = StructuredTaskScope.open()) {
+        var price = scope.fork(() -&gt; loadPrice());
+        var percent = scope.fork(() -&gt; loadDiscount());
+        scope.join();
+        // from here on, pure code
+        return discount(percent.get())
+            .applyAsLong(price.get());
+    }
 }
-System.out.println("Impure result: " + impureOutput); // result is inconsistent however input is same.
-System.out.println("Pure result: " + pureOutput);
+</code></pre>
+						<ul>
+							<li>Every task has a parent and a bounded lifetime</li>
+							<li>If one task fails, the other is cancelled</li>
+						</ul>
+						<p>
+							<small>Final in Java 28: <a href="https://openjdk.org/jeps/543" target="_blank">JEP 543</a></small>
+						</p>
+					</section>
+					<section>
+						<h2>Two kinds of structure</h2>
+						<p>
+							<strong>Functional programming</strong> structures the computation and its effects.
+						</p>
+						<!-- 
+						<p>
+							<strong>CompletableFuture</strong> brings that style to asynchronous results: it composes values, but does not manage task lifetimes.
+						</p>
+						-->
+						<p>
+							<strong>Structured concurrency</strong> structures the lifetime and coordination of concurrent tasks.
+						</p>
+					</section>
+				</section>
+
+				<!-- Types as guardrails -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>Type-driven development</h2>
+<pre><code class="java" data-trim>
+// Before: any String is accepted
+record Transfer(String amount, String from, String to) {}
+
+// After: the types carry the rules
+record Transfer(Money amount, Iban from, Iban to) {}
+
+record Iban(String value) {
+    Iban {
+        if (!value.matches("[A-Z]{2}[0-9A-Z]{13,32}"))
+            throw new IllegalArgumentException(value);
+    }
+}
+</code></pre>
+						<p>
+							You write the types first. The AI agent fills in the implementation.
+						</p>
+					</section>
+					<section>
+						<h2>Algebraic data types</h2>
+<pre><code class="java" data-trim>
+sealed interface Payment {}
+record Card(String number) implements Payment {}
+record BankTransfer(Iban to) implements Payment {}
+record Cash() implements Payment {}
+
+static long fee(Payment payment) {
+    return switch (payment) {
+        case Card c         -&gt; 50;
+        case BankTransfer t -&gt; 20;
+        case Cash c         -&gt; 0;
+    };
+}
+</code></pre>
+						<p>
+							Forget a case and the code does not compile.
+						</p>
+					</section>
+					<section>
+						<h2>Errors as values</h2>
+<pre><code class="java" data-trim>
+sealed interface Result&lt;T&gt; {}
+record Ok&lt;T&gt;(T value) implements Result&lt;T&gt; {}
+record Err&lt;T&gt;(String reason) implements Result&lt;T&gt; {}
+
+static Result&lt;Long&gt; parseCents(String text) { ... }
+
+return switch (parseCents(input)) {
+    case Ok(var cents)   -&gt; "Price: " + cents;
+    case Err(var reason) -&gt; reason;
+};
+</code></pre>
+						<ul>
+							<li>The signature says that it can fail</li>
+							<li>The caller has to handle both cases</li>
+						</ul>
+					</section>
+					<section>
+						<h2>The cost of exceptions</h2>
+<pre><code class="java" data-trim>
+// Exception: records the whole call stack
+throw new IllegalArgumentException("Not a price");
+
+// Value: creates one small object
+return new Err&lt;&gt;("Not a price");
+</code></pre>
+						<ul>
+							<li>The deeper the call stack, the higher the cost</li>
+							<li>Expected failure: return a value</li>
+							<li>Unexpected failure: throw an exception</li>
+						</ul>
+						<p>
+							<small>Aleksey Shipilëv: <a href="https://shipilev.net/blog/2014/exceptional-performance/" target="_blank">The Exceptional Performance of Lil' Exception</a><br />
+							Norman Maurer (Netty): <a href="http://normanmaurer.me/blog/2013/11/09/The-hidden-performance-costs-of-instantiating-Throwables/" target="_blank">The hidden performance costs of instantiating Throwables</a></small>
+						</p>
+					</section>
+					<section>
+						<h2>Optional instead of null</h2>
+<pre><code class="java" data-trim>
+record Person(Optional&lt;BeachHouse&gt; beachHouse) {}
+record BeachHouse(Optional&lt;Insurance&gt; insurance) {}
+record Insurance(String name) {}
+
+static String insuranceName(Person person) {
+    return person.beachHouse()
+        .flatMap(BeachHouse::insurance)
+        .map(Insurance::name)
+        .orElse("Not available");
+}
+</code></pre>
+						<p>
+							The type shows what may be missing. No nested null checks.
+						</p>
+					</section>
+				</section>
+
+				<!-- From functional semantics to efficient execution -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>Semantics vs memory</h2>
+						<table>
+							<thead>
+								<tr><th>Common belief</th><th>In practice</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Pure code must allocate</td><td>Purity says nothing about allocation</td></tr>
+								<tr><td>Immutable means copying</td><td>Structural sharing reuses what did not change</td></tr>
+								<tr><td>Mutation breaks purity</td><td>Callers cannot see local mutation</td></tr>
+							</tbody>
+						</table>
+					</section>
+					<section>
+						<h2>Mutation behind a pure boundary</h2>
+<pre><code class="java" data-trim>
+static int[] squares(int[] input) {
+    int[] result = new int[input.length];
+    for (int i = 0; i &lt; input.length; i++) {
+        result[i] = input[i] * input[i];
+    }
+    return result;
+}
+</code></pre>
+						<p>
+							The array is mutated inside, but callers only see a function from input to output.
+						</p>
+					</section>
+				</section>
+
+				<!-- Improving efficiency in functional programming -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>Improving efficiency in FP</h2>
+						<ol>
+							<li>Start with a correct, readable functional design</li>
+							<li>Find the real bottleneck</li>
+							<li>Optimize there, and keep the functional contract</li>
+						</ol>
+						<p>
+							FP does not mean zero allocation. Data representation and execution strategy decide the cost.
+						</p>
+					</section>
+					<section>
+						<h2>Data-oriented design</h2>
+						<ul>
+							<li>Organize code around data and transformations</li>
+							<li>Prefer simple, explicit data over deep object graphs</li>
+							<li>Contiguous storage helps the CPU cache</li>
+						</ul>
+						<p>
+							Pure functions describe the operations. Data-oriented design decides how the data is stored and traversed.
+						</p>
+					</section>
+					<section>
+						<h2>Where allocations come from</h2>
+						<ul>
+							<li>Intermediate collections and temporary objects</li>
+							<li>Boxing in generic APIs</li>
+							<li>Lambdas that capture variables</li>
+							<li>Stream and pipeline setup</li>
+							<li>Objects that escape through fields, collections or return values</li>
+						</ul>
+					</section>
+					<section>
+						<h2>Boxing in a pipeline</h2>
+<pre><code class="java" data-trim>
+// Boxed: every element is an Integer
+List&lt;Integer&gt; numbers = List.of(1, 2, 3, 4);
+int boxed = numbers.stream()
+    .filter(n -&gt; n % 2 == 0)
+    .map(n -&gt; n * n)
+    .reduce(0, Integer::sum);
+
+// Primitive: every element is an int
+int[] values = {1, 2, 3, 4};
+int primitive = IntStream.of(values)
+    .filter(n -&gt; n % 2 == 0)
+    .map(n -&gt; n * n)
+    .sum();
+</code></pre>
+						<p>
+							Same logic and same result (20), with a different data representation.
+						</p>
+					</section>
+					<section>
+						<h2>Allocating less</h2>
+						<ul>
+							<li>Primitive interfaces: <code>IntPredicate</code></li>
+							<li>Primitive streams: <code>IntStream</code></li>
+							<li>One pass, no intermediate collections</li>
+							<li>Reuse stateless functions</li>
+							<li>Preallocate when ownership is clear</li>
+						</ul>
+						<p>
+							The JIT can also inline calls and remove allocations, but that is an opportunity, not a guarantee.
+						</p>
+					</section>
+				</section>
+
+				<!-- From boxing to value objects -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>The cost of boxing</h2>
+						<table>
+							<thead>
+								<tr><th></th><th><code>int</code></th><th><code>Integer</code></th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Holds</td><td>Value</td><td>Reference to an object</td></tr>
+								<tr><td>Nullable</td><td>No</td><td>Yes</td></tr>
+								<tr><td>Identity</td><td>No</td><td>Yes (not in Java 28 preview)</td></tr>
+								<tr><td>Allocates</td><td>No</td><td>Yes, outside the cache</td></tr>
+							</tbody>
+						</table>
+					</section>
+					<section>
+						<h2>Value classes in Java 28</h2>
+<pre><code class="java" data-trim>
+value record Money(long cents) {
+    Money plus(Money other) {
+        return new Money(Math.addExact(cents, other.cents));
+    }
 }
 
-							```
-						</script>
+new Money(1999) == new Money(1999); // true: compares fields
+</code></pre>
+						<ul>
+							<li>Immutable and without identity</li>
+							<li>Cannot be used for synchronization</li>
+						</ul>
+						<p>
+							<small>Preview feature, needs <code>--enable-preview</code>: <a href="https://openjdk.org/jeps/401" target="_blank">JEP 401</a></small>
+						</p>
 					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Pure vs Impure functions
-
-							Functional
-
-							``` java
-Function<Integer, Double> impureFunc = value ->
-Math.random() * value;
-Function<Integer, Double> pureFunc = value ->
-Double.valueOf(value * value);
-
-BiFunction<Function<Integer, Double>, Integer, List<Double>> populate = (fun, limit) ->
-IntStream.rangeClosed(0, limit).boxed()
-	.map(fun)
-	.collect(toUnmodifiableList());
-
-var impureOutput = populate.apply(impureFunc, 5);
-var pureOutput = populate.apply(pureFunc, 5);
-
-System.out.println("Impure result: " + impureOutput); // result is inconsistent however input is same.
-System.out.println("Pure result: " + pureOutput);
-
-							```
-						</script>
+					<section>
+						<h2>What happens to Integer?</h2>
+<pre><code class="java" data-trim>
+Integer x = 1996, y = 1996;
+x == y;  // Java 28:                  false
+         // Java 28 with preview on:  true
+</code></pre>
+						<p>
+							With preview enabled, <code>Integer</code>, <code>Optional</code>, <code>LocalDate</code> and other JDK classes become value classes.
+						</p>
 					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## List manipulation
-
-							``` java
-var numbers = List.of(9, 10, 3, 4, 7, 3, 4);
-var distinct = numbers.stream()
-	.map(i -> i * i)
-	.distinct()
-	.peek(System.out::println)//Debug only
-	.filter(i -> i > 50)
-	.collect(toUnmodifiableList());
-
-System.out.println(distinct);
-
-							```
-						</script>
+					<section>
+						<h2>Value objects, FP and data</h2>
+						<ul>
+							<li><strong>For FP:</strong> equal values are interchangeable, so reasoning by substitution works</li>
+							<li><strong>For data:</strong> the JVM may store values inline, with better density and locality</li>
+						</ul>
+						<p>
+							They do not make every pipeline allocation-free. Generics, large values and boxing boundaries still matter.
+						</p>
 					</section>
+				</section>
 
+				<!-- Example: a composable pricing pipeline -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>A pricing pipeline</h2>
+<pre><code class="java" data-trim>
+static LongUnaryOperator discount(int percent) {
+    return c -&gt; c - multiplyExact(c, percent) / 100;
+}
+
+static LongUnaryOperator tax(int percent) {
+    return c -&gt; c + multiplyExact(c, percent) / 100;
+}
+
+static final LongUnaryOperator PRICE =
+    discount(10).andThen(tax(21));
+
+PRICE.applyAsLong(10_000); // 10890
+</code></pre>
+						<p>
+							<code>PRICE</code> is composed once, at class initialization.
+						</p>
+					</section>
+					<section>
+						<h2>The money rules matter</h2>
+						<ul>
+							<li><strong>Overflow:</strong> <code>multiplyExact</code> fails instead of returning a wrong price</li>
+							<li><strong>Truncation:</strong> integer division drops fractions of a cent</li>
+							<li><strong>Order:</strong> rounding makes the sequence of steps visible</li>
+						</ul>
+<pre><code class="java" data-trim>
+discount(10).andThen(tax(21)).applyAsLong(1999); // 2178
+tax(21).andThen(discount(10)).applyAsLong(1999); // 2177
+</code></pre>
+					</section>
 					<section>
 						<h2>Equational reasoning</h2>
+<pre><code class="java" data-trim>
+// Two steps
+LongStream.of(prices).map(discount(10)).map(tax(21))
+
+// The same, in one step
+LongStream.of(prices).map(discount(10).andThen(tax(21)))
+
+// The same, by definition of PRICE
+LongStream.of(prices).map(PRICE)
+</code></pre>
 						<p>
-						Equational reasoning lets you transform consistently
-						(based on mathematical functional equations)
-						some functions into another ones
+							With pure functions, you can replace equals with equals. Each refactoring step is a small proof.
 						</p>
-						<img src="./images/equationalReasoning.jpg" width="40%">
-					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Equational reasoning
-
-							``` java
-
-Function<List<Integer>, Integer> sum = list -> list.stream()
-	.reduce(0, (i1, i2) -> i1 + i2);
-Function<List<Integer>, Integer> divide = list ->
-	sum.apply(list) / list.size();
-
-System.out.println(divide.apply(list));
-
-
-							```
-						</script>
 					</section>
 					<section>
-						<h2>Referential Transparency</h2>
+						<h2>Functional version or loop?</h2>
+<pre><code class="java" data-trim>
+static long totalFunctional(long[] prices) {
+    return LongStream.of(prices)
+        .map(PRICE).reduce(0L, Math::addExact);
+}
+
+static long totalLoop(long[] prices) {
+    long total = 0;
+    for (long price : prices) {
+        long net = price - multiplyExact(price, 10) / 100;
+        long gross = net + multiplyExact(net, 21) / 100;
+        total = addExact(total, gross);
+    }
+    return total;
+}
+</code></pre>
 						<p>
-							Referential transparency is generally defined as the fact that an expression,
-							in a program, may be replaced by its value (or anything having the same value)
-							without changing the result of the program.
+							Both are pure from the outside. Start with the first; move to the second only with evidence.
 						</p>
 					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Referential Transparency
-
-							``` java
-//x = 2 + (3 * 4)
-//x = 2 + 12
-//x = 14
-
-BiFunction<Integer, Integer, Integer> add =
-(i1, i2) -> i1 + i2;
-BiFunction<Integer, Integer, Integer> mult =
-(i1, i2) -> i1 * i2;
-
-int result2 = add.apply(2, mult.apply(3, 4));
-int result3 = add.apply(2, 12);
-							```
-						</script>
-					</section>
-
-https://dev.to/theodesp/explain-monads-like-im-five
-
-The value may or may not exist!
-The value may exists, but there are more than one of them :(
-Getting the value would mean involving some kind of I/O operations...
-The value may exists... eventually in the future.
-The value may produce errors :(
-The value may depend on some kind of a state of the outside world.
-etc.
-
-					<section>
-						<h2>Monads</h2>
-						<p>
-							A monad is just a monoid in the category of endofunctors.
-						</p>
-						<p>
-							A monad is a design pattern
-						</p>
-
-						<p>
-							Monads apply a function that returns a wrapped value to a wrapped value
-						</p>
-
-						<ul>
-							<li>a parameterized type M< T ></li>
-							<li>a “unit” function T -> M< T ></li>
-							<li>a “bind” operation: M< T > bind T -> M< U > = M < U > </li>
-						</ul>
-
-						<p>
-							A monad acts as a container that abstracts away those quirks in the computations,
-							and let us focus more on what we want to do with the contained values.
-						</p>
-
-						<p>
-							All it takes be a Monad is to provide two functions which conform to three laws.
-							The two functions:
-						</p>
-
-					</section>
-					<section>
-						<h2>Monads</h2>
-						<p>
-						Place a value into monadic context
-						</p>
-						<ul>
-							<li>Haskell's Maybe: return / Just</li>
-							<li>Scala's Option: Some</li>
-							<li>Functional Java's Option: Option.some</li>
-							<li>JDK8's Optional: Optional.of</li>
-						</ul>
-						<p>
-						Apply a function in monadic context
-						</p>
-						<ul>
-							<li>Haskell's Maybe: >>= (aka bind)</li>
-							<li>Scala's Option: flatMap</li>
-							<li>Functional Java's Option: flatMap</li>
-							<li>JDK8's Optional: flatMap</li>
-						</ul>
-					</section>
-
-					<section>
-						<h2>Monads</h2>
-						<p>Every monad need to pass the 3 Monad laws:</p>
-						<ul>
-							<li><strong>Left Identity:</strong> If we put a value in the monadic context and bind
-								a Java Function to it, its the same as just applying the Function to a value</li>
-							<li><strong>Right Identity:</strong> If we have a monad and bind that monad’s return method — it is the same
-								as the original wrapped value</li>
-							<li><strong>Associativity:</strong> If we have a sequence of functions applied to
-								a monad and it doesn’t matter how they’re nested</li>
-						</ul>
-					</section>
-
-
-                    https://viniciusluisr.wordpress.com/2016/11/06/monads-in-java/
-                    https://blog.developer.atlassian.com/optional-broken/
-                    https://medium.com/97-things/optional-is-a-law-breaking-monad-but-a-good-type-7667eb821081
-                    https://gist.github.com/lestard/e28fb8a340737ffd9623
-                    https://dzone.com/users/38615/ps24890.html
-
-
-					<section data-markdown>
-						<script type="text/template">
-							## Monads
-
-							``` java
-//Left Identity:
-Function<Integer, Optional> addOne = x -> Optional.of(x + 1);
-Optional.of(5).flatMap(x -> addOne.apply(x))
-.equals(addOne.apply(5));
-
-//Right Identity:
-Optional.of(5).flatMap(Optional::of).equals(Optional.of(5));
-
-//Associativity:
-Function<Integer, Optional> addTwo = i -> Optional.of(i + 2);
-Function<Integer, Optional> addThree = i -> addOne.apply(i)
-.flatMap(addTwo);
-Optional.of(5).flatMap(x -> addOne.apply(x)).flatMap(addTwo)
-.equals(Optional.of(5).flatMap(x -> addThree.apply(x)));
-
-							```
-						</script>
-					</section>
-
-					<section data-markdown>
-						<script type="text/template">
-							## Monads
-
-							``` java
-
-//Left Identity:
-Function<Integer, Option> addOne = x -> Option.of(x + 1);
-Option.of(5).flatMap(x -> addOne.apply(x))
-.equals(addOne.apply(5));
-
-//Right Identity:
-Option.of(5).flatMap(Option::of).equals(Option.of(5));
-
-//Associativity:
-Function<Integer, Option> addTwo = i -> Option.of(i + 2);
-Function<Integer, Option> addThree = i -> addOne.apply(i)
-.flatMap(addTwo);
-Option.of(5).flatMap(x -> addOne.apply(x)).flatMap(addTwo)
-.equals(Option.of(5).flatMap(x -> addThree.apply(x)));
-
-							```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Monads
-
-							``` java
-//Problems with Optional
-Function f = new Function<String, Optional<String>>() {
-	@Override public Optional<String> apply(String str) {
-		return str == null ? Optional.of("X") : Optional.of(str + str);
-}};
-then(f.apply(null)).isEqualTo(Optional.of("X"));
-Assertions.assertThrows(NullPointerException.class, () -> {
-	Optional.of(null).flatMap(f);
-});
-then(Optional.ofNullable(null).flatMap(f))
-	.isEqualTo(Optional.empty());
-then(Optional.of(1).map(a -> null)).isEqualTo(Optional.empty());
-Assertions.assertThrows(NullPointerException.class, () -> {
-	Optional.of(1).flatMap(a -> null);
-});
-									```
-						</script>
-					</section>
-					<section data-markdown>
-						<script type="text/template">
-							## Monads
-
-							``` java
-Function f2 = new Function<String, Option<String>>() {
-	@Override public Option<String> apply(String str) {
-		return str == null ? Option.of("X") : Option.of(str + str);
-}};
-
-then(f2.apply(null)).isEqualTo(Option.of("X"));
-then(Option.of(null).flatMap(f2)).isEqualTo(Option.none());
-then(Option.of(1).map(a -> null)).isEqualTo(Option.some(null));
-then(Option.of(1).flatMap(a -> null)).isEqualTo(null);
-
-							```
-						</script>
-					</section>
-					-->
-				<!--
-					<section>
-						<h2>Effects</h2>
-						<p>
-							An effect is the thing a monad handles
-						</p>
-						<ul>
-							<li><strong>Optional</strong> is a monad that models the effect of optionality (of something being optional)</li>
-							<li><strong>CompletableFuture</strong> is a monad that models latency as an effect</li>
-							<li><strong>Try</strong> is a monad that models the effect of failures (manages exceptions as effects)</li>
-							<li><strong>Either</strong> is a monad that models the effect of failure and success</li>
-						</ul>
-					</section>
-					-->
-
-					<!--
-
-					<section>
-						<h2>Side Effects</h2>
-						<p>
-							Side effects include:
-						</p>
-						<ul>
-							<li>Modifying any external variable or object property</li>
-							<li>Logging to the console</li>
-							<li>Writing to the screen</li>
-							<li>Writing to a file</li>
-							<li>Writing to the network</li>
-							<li>Triggering any external process</li>
-							<li>Calling any other functions with side-effects</li>
-						</ul>
-					</section>
-					-->
-					<!--
-					<section>
-						<h2>Programming paradigms</h2>
-						<img src="./images/paradigms.png">
-					</section>
-					<section>
-						<h2>Programming paradigms</h2>
-						<table>
-							<tbody>
-							<tr>
-								<td>Imperative</td>
-								<td>Control flow is explicit.
-									Commands show how the computation takes place, step by step.
-								</td>
-							</tr>
-							<tr>
-								<td>Declarative</td>
-								<td>Control flow is implicit.
-									the developer states only what the results should look like,
-									not how to obtain it.
-								</td>
-							</tr>
-							<tr>
-								<td>Functional</td>
-								<td>Control flow is expressed by combining function calls
-									rather than by assigning values to variables.
-								</td>
-							</tr>
-							</tbody>
-						</table>
-					</section>
-					<section>
-						<h2>Programming paradigms</h2>
-						<table>
-							<tbody>
-							<tr>
-								<td>Object-oriented</td>
-								<td>Computation is affected by sending messages to objects.
-									Objects has state and behaviour.
-								</td>
-							</tr>
-							<tr>
-								<td>Event-driven</td>
-								<td>Control flow is determined by asynchronous actions.</td>
-							</tr>
-							</tbody>
-						</table>
-					</section>
-					-->
-				<!--
 				</section>
-				-->
+
+				<!-- AI-assisted development and verification -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>AI-assisted development</h2>
+						<p>
+							Small pure functions suit AI tools:
+						</p>
+						<ul>
+							<li>The whole context fits in the signature and a few examples</li>
+							<li>Each function can be generated, tested and replaced alone</li>
+							<li>A wrong answer shows up in a test, not in shared state</li>
+						</ul>
+					</section>
+					<section>
+						<h2>Make the constraints visible</h2>
+						<ul>
+							<li><strong><code>AGENTS.md</code>:</strong> architecture, conventions, commands, testing expectations and boundaries</li>
+							<li><strong>Skills:</strong> reusable instructions for one task, such as testing, refactoring or code review</li>
+						</ul>
+						<p>
+							A capable model still cannot guess your project rules. Write them down.
+						</p>
+					</section>
+					<section>
+						<h2>An example AGENTS.md</h2>
+<pre><code class="markdown" data-trim>
+## Design
+- Keep business logic in pure functions; do I/O at the edges
+- Use records and immutable collections for data
+- Represent money as long cents, with exact arithmetic
+
+## Verification
+- Run ./mvnw verify before finishing a change
+- Add a property-based test for every pricing rule
+
+## Boundaries
+- Do not replace streams with loops without evidence
+</code></pre>
+					</section>
+					<section>
+						<h2>Constrain generated code</h2>
+						<ul>
+							<li><strong>Contracts:</strong> types and preconditions limit what can go wrong</li>
+							<li><strong>Examples:</strong> known inputs with known outputs</li>
+							<li><strong>Properties:</strong> rules that hold for any input</li>
+						</ul>
+						<p>
+							For a refactoring, the property is simple: <code>totalFunctional(p) == totalLoop(p)</code>
+						</p>
+					</section>
+					<section>
+						<h2>Reviewing generated code</h2>
+						<ul>
+							<li>Is there boxing or accidental allocation on a hot path?</li>
+							<li>Is a side effect hidden in a <code>map</code> or a <code>filter</code>?</li>
+							<li>Who owns each concurrent task, and who cancels it?</li>
+							<li>What happens on overflow and rounding?</li>
+						</ul>
+						<p>
+							AI increases development speed. It does not replace design judgment.
+						</p>
+					</section>
+				</section>
+
+				<!-- Closing -->
+				<section data-background="#FFFFFF">
+					<section>
+						<h2>Practical guidance</h2>
+						<ol>
+							<li>Start with semantics: clear boundaries, explicit state, a pure core</li>
+							<li>Use primitive and data-oriented techniques where evidence shows they matter</li>
+							<li>Prefer allocation-aware FP to “zero-allocation” dogma</li>
+							<li>Give AI tools explicit rules, and verify what they produce</li>
+						</ol>
+					</section>
+					<section>
+						<h2>Takeaway</h2>
+						<p>
+							<strong>FP gives Java developers better tools for reasoning about code, whoever or whatever wrote it.</strong>
+						</p>
+						<p>
+							The JVM and careful data representation make those abstractions efficient when needed.
+						</p>
+					</section>
+					<section>
+						<h2>Questions to discuss</h2>
+						<ul>
+							<li>Is every lambda allocation-free?</li>
+							<li>Are streams slower than loops in every case?</li>
+							<li>Can immutable code be efficient in Java?</li>
+							<li>When does controlled mutation improve a functional design?</li>
+							<li>How can we prove that an AI-generated optimization is an improvement?</li>
+						</ul>
+					</section>
+				</section>
 
 				<section data-background="#FFFFFF">
 					<section>
 						<h2>Sharpening the axe</h2>
 
-						<img src="images/axe.png" width="60%"/>
+						<img src="images/axe.png" width="50%"/>
 						<!--
 						<blockquote>
 							Give me six hours to chop down a tree and I will spend the first four sharpening the axe.<br />
@@ -2011,6 +733,7 @@ then(Option.of(1).flatMap(a -> null)).isEqualTo(null);
 						<ul>
 							<li><a href="https://projecteuler.net/archives" target="_blank">Euler</a>: Synchronous problems</li>
 							<li><a href="https://github.com/jabrena/latency-problems" target="_blank">Latency</a>: Asynchronous problems</li>
+							<li><a href="https://github.com/jamesward/easyracer" target="_blank">Easy Racer</a>: Structured concurrency problems</li>
 							<!-- <li><a href="https://github.com/jabrena/type-problems" target="_blank">Type</a>: Type Driven Development <problems></problems></li> -->
 						</ul>
 					</section>
@@ -2236,23 +959,9 @@ Function<Flux<Tuple2<String, Integer>>, Flux<String>> max = godInfo -> {
                             <li><a href="https://twitter.com/danieldietrich" target="_blank">Daniel Dietrich</a></li>
                             <li><a href="https://twitter.com/rbrtwnklr" target="_blank">Robert Winkler</a></li>
                             <li><a href="https://twitter.com/pivovarit" target="_blank">Grzegorz Piwowarek</a></li>
-                            <li><a href="https://twitter.com/JuanMedinaCode" target="_blank">Juan Antonio Medina</a></li>
+                            <li><a href="https://github.com/tonivade" target="_blank">Tony Vade</a></li>
+                            <li><a href="https://jamesward.com/" target="_blank">James Ward</a></li>
                         </ul>
-                    </section>
-                </section>
-                <section data-background="#FFFFFF">
-                    <section>
-                        <h2>Future talks</h2>
-                        <ul>
-							<li>Microframeworks: <a href="https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html" target="_blank">Webflux</a> & <a href="https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/" target="_blank">Spring Security</a></li>
-                            <li>Reactive Streams: <a href="https://projectreactor.io/docs/core/release/reference/" target="_blank">Reactor</a></li>
-							<li>Reactive programming patterns: <a href="https://resilience4j.readme.io/docs" target="_blank">Resilience4J</a></li>
-							<!-- <li>JPMS for Webflux microservices</li> -->
-							<!-- <li>Functional programming on <a href="https://kotlinlang.org/docs/reference/" target="_blank">Kotlin</a>: <a href="https://arrow-kt.io/docs/" target="_blank">Arrow</a></li> -->
-							<!-- <li>GraalVM for Webflux</li> -->
-							<!-- <li>ZIO for Java</li> -->
-
-						</ul>
                     </section>
                 </section>
 
